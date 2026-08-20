@@ -1,0 +1,934 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<meta name="theme-color" content="#2b0f5e">
+<title>Caroline's 8th Birthday Expedition</title>
+
+<style>
+/* ── faces ──────────────────────────────────────────────────────────── */
+@font-face{font-family:"Slab";src:url(assets/AlfaSlabOne.subset.ttf) format("truetype");font-weight:400;font-display:block}
+@font-face{font-family:"Grot";src:url(assets/Archivo-400.subset.ttf) format("truetype");font-weight:400;font-display:swap}
+@font-face{font-family:"Grot";src:url(assets/Archivo-700.subset.ttf) format("truetype");font-weight:700;font-display:swap}
+
+/* ── tokens ─────────────────────────────────────────────────────────── */
+:root{
+  color-scheme:light;
+  --paper:#faf2df;       /* souvenir stock       */
+  --paper-d:#efe2c4;     /* stock in shadow      */
+  --pool:#0f9dc4;        /* waterslide blue — the water page only */
+  --sun:#ffc42b;         /* sunshine yellow      */
+  --grape:#6d28d9;       /* Caroline's purple — pills, accents */
+  --grape-d:#2b0f5e;     /* ...deep, for the cover ground */
+  --grape-lt:#c4a0f5;    /* ...on dark grounds   */
+  --cherry:#d93a2e;      /* decal red            */
+  --ink:#14241c;         /* green-biased black   */
+  --ink-soft:#41564a;
+
+  --ground:var(--paper);
+  --ground-2:var(--paper-d);
+  --card:#fffaf0;
+  --text:var(--ink);
+  --text-soft:var(--ink-soft);
+  --rule:rgba(18,61,42,.24);
+  --snap-border:#fffdf7;
+  --snap-shadow:rgba(11,42,28,.28);
+
+  --step--1:clamp(.78rem,.74rem + .18vw,.87rem);
+  --step-0:clamp(1rem,.95rem + .25vw,1.13rem);
+  --step-1:clamp(1.2rem,1.1rem + .5vw,1.5rem);
+  --step-2:clamp(1.5rem,1.3rem + 1vw,2.1rem);
+  --step-3:clamp(2rem,1.6rem + 2vw,3.2rem);
+  --step-4:clamp(2.6rem,1.9rem + 3.6vw,5.2rem);
+  --step-5:clamp(3.4rem,2.1rem + 6.4vw,8rem);
+
+  --wrap:74rem;
+  --pad:clamp(1.15rem,4vw,3rem);
+}
+
+/* night-at-the-campground variant — the same folder, read by lantern */
+@media (prefers-color-scheme:dark){
+  :root{
+    --ground:#0d2419; --ground-2:#0a1c13; --card:#123324;
+    --text:#f6ecd6; --text-soft:#b3c6b6;
+    --rule:rgba(246,236,214,.26);
+    --snap-border:#1b402e; --snap-shadow:rgba(0,0,0,.55);
+  }
+}
+:root[data-theme="dark"]{
+  --ground:#0d2419; --ground-2:#0a1c13; --card:#123324;
+  --text:#f6ecd6; --text-soft:#b3c6b6;
+  --rule:rgba(246,236,214,.26);
+  --snap-border:#1b402e; --snap-shadow:rgba(0,0,0,.55);
+}
+:root[data-theme="light"]{
+  --ground:var(--paper); --ground-2:var(--paper-d); --card:#fffaf0;
+  --text:var(--ink); --text-soft:var(--ink-soft);
+  --rule:rgba(18,61,42,.24);
+  --snap-border:#fffdf7; --snap-shadow:rgba(11,42,28,.28);
+}
+
+/* ── base ───────────────────────────────────────────────────────────── */
+*{box-sizing:border-box}
+body{
+  margin:0;background:var(--ground);color:var(--text);
+  font:400 var(--step-0)/1.62 "Grot",ui-sans-serif,system-ui,sans-serif;
+  -webkit-font-smoothing:antialiased;overflow-x:hidden;
+}
+img{max-width:100%;display:block}
+h1,h2,h3{font-family:"Slab",Georgia,serif;font-weight:400;line-height:.98;
+  text-wrap:balance;letter-spacing:-.005em;margin:0}
+p{margin:0;max-width:62ch}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--sun);outline-offset:3px;border-radius:2px}
+
+.wrap{width:min(100% - var(--pad)*2,var(--wrap));margin-inline:auto}
+.panel{padding-block:clamp(3rem,7vw,6rem);position:relative}
+.stack{display:flex;flex-direction:column;gap:clamp(1.4rem,3vw,2.4rem)}
+.stack-s{display:flex;flex-direction:column;gap:.85rem}
+
+.eyebrow{
+  font-family:"Grot";font-weight:700;font-size:var(--step--1);
+  text-transform:uppercase;letter-spacing:.19em;color:var(--grape);
+  display:flex;align-items:center;gap:.65rem;
+}
+.eyebrow::after{content:"";flex:1;height:2px;background:currentColor;opacity:.35;max-width:7rem}
+.lede{font-size:var(--step-1);line-height:1.45;color:var(--text-soft);max-width:46ch}
+
+/* ── perforated fold between panels ─────────────────────────────────── */
+.fold{position:relative;height:0}
+.fold::before{
+  content:"";position:absolute;inset-inline:0;top:0;height:2px;
+  background:repeating-linear-gradient(90deg,var(--rule) 0 11px,transparent 11px 21px);
+}
+.fold::after{
+  content:"";position:absolute;left:50%;top:-6px;width:13px;height:13px;
+  transform:translateX(-50%) rotate(45deg);
+  background:var(--ground);border:2px solid var(--rule);
+}
+
+/* ── snapshot decal ─────────────────────────────────────────────────── */
+.snap{
+  background:var(--snap-border);padding:.55rem .55rem 0;
+  border-radius:3px;box-shadow:0 .7rem 1.9rem -.5rem var(--snap-shadow);
+  display:block;
+}
+.snap img{width:100%;border-radius:1px}
+.snap figcaption{
+  font-family:"Grot";font-weight:700;font-size:var(--step--1);
+  text-transform:uppercase;letter-spacing:.11em;color:var(--text-soft);
+  padding:.7rem .25rem .75rem;text-align:center;
+}
+.tilt-l{transform:rotate(-1.4deg)}
+.tilt-r{transform:rotate(1.2deg)}
+
+/* ── enamel pin (stat badge) ────────────────────────────────────────── */
+.pins{display:flex;flex-wrap:wrap;gap:.6rem;padding:0;margin:0;list-style:none}
+.pin{
+  display:flex;flex-direction:column;gap:.1rem;
+  padding:.62rem 1.05rem;border-radius:999px;
+  background:var(--grape);color:var(--paper);
+  border:2px solid rgba(255,196,43,.55);
+}
+.pin b{font-family:"Slab",serif;font-size:var(--step-1);line-height:1;letter-spacing:.01em}
+.pin span{font-size:.68rem;font-weight:700;text-transform:uppercase;letter-spacing:.15em;color:var(--sun)}
+
+/* ── panels with their own ground ───────────────────────────────────── */
+.on-grape{background:var(--grape-d);color:var(--paper)}
+.on-grape .lede,.on-grape .fact p{color:#cfc0ea}
+.on-grape .eyebrow{color:var(--sun)}
+.on-grape .fold::after{background:var(--grape-d)}
+.on-pool{background:var(--pool);color:#04303d}
+.on-pool .eyebrow{color:#04303d}
+.on-pool .lede{color:#083c4b}
+.on-pool .fold::after{background:var(--pool)}
+
+/* ══ COVER ══════════════════════════════════════════════════════════ */
+.cover{
+  background:var(--grape-d);color:var(--paper);
+  padding-block:clamp(1.6rem,4vw,3rem) clamp(2.5rem,5vw,4rem);
+  position:relative;overflow:hidden;
+}
+.cover>*{position:relative}
+.cover-top{
+  display:flex;flex-wrap:wrap;gap:.75rem 1.25rem;align-items:center;
+  justify-content:space-between;
+  font-family:"Grot";font-weight:700;font-size:var(--step--1);
+  text-transform:uppercase;letter-spacing:.2em;color:var(--sun);
+  padding-bottom:1.4rem;margin-bottom:clamp(1.5rem,4vw,2.6rem);
+  border-bottom:2px solid rgba(255,196,43,.4);
+}
+.cover-grid{display:grid;gap:clamp(1.6rem,4vw,3rem);align-items:center}
+@media(min-width:56rem){.cover-grid{grid-template-columns:1.05fr .95fr}}
+
+.hb{font-size:var(--step-2);color:var(--sun);font-family:"Slab",serif;line-height:1}
+.name{font-size:var(--step-5);color:var(--paper);margin:.1em 0 .06em;letter-spacing:-.02em}
+.turns{
+  display:flex;align-items:baseline;gap:.6em;font-family:"Slab",serif;
+  font-size:var(--step-3);color:var(--paper);
+}
+.turns .eight{
+  font-size:clamp(4.5rem,3rem + 9vw,11rem);line-height:.8;color:var(--sun);
+  text-shadow:.055em .055em 0 #16063a;
+}
+.cover-sub{font-size:var(--step-1);color:#d9c9f2;max-width:34ch;margin-top:.9rem;line-height:1.45}
+
+/* the destination, stuck on the cover like a decal */
+.dest{
+  display:flex;flex-direction:column;align-items:flex-start;gap:.7rem;
+  margin-top:clamp(1.5rem,3.5vw,2.4rem);
+}
+.dest-label{
+  font-family:"Grot";font-weight:700;font-size:var(--step--1);
+  text-transform:uppercase;letter-spacing:.19em;color:var(--sun);
+}
+.dest img{
+  width:clamp(12.5rem,25vw,18.5rem);
+  filter:drop-shadow(0 .5rem 1.1rem rgba(0,0,0,.5));
+}
+
+/* luggage-sticker badge over the hero */
+.hero-wrap{position:relative}
+.hero-wrap .snap{transform:rotate(1.6deg)}
+.badge{
+  position:absolute;left:-1.4rem;top:-1.5rem;width:clamp(8.5rem,19vw,12.5rem);
+  aspect-ratio:1;border-radius:50%;
+  background:var(--grape);color:var(--paper);
+  border:3px solid var(--sun);
+  box-shadow:0 .8rem 2rem -.4rem rgba(0,0,0,.5);
+  display:grid;place-items:center;transform:rotate(-9deg);
+}
+.badge svg{position:absolute;inset:0;width:100%;height:100%}
+.badge text{font-family:"Grot";font-weight:700;font-size:8.1px;
+  letter-spacing:.19em;text-transform:uppercase;fill:var(--sun)}
+.badge-core{text-align:center;line-height:1;display:grid;gap:.15rem}
+.badge-core b{font-family:"Slab",serif;font-size:clamp(1.05rem,2.4vw,1.65rem);
+  display:block;text-transform:uppercase;letter-spacing:.01em}
+.badge-core i{font-style:normal;font-family:"Grot";font-weight:700;font-size:.6rem;
+  letter-spacing:.17em;text-transform:uppercase;opacity:.92}
+
+/* ticket strip under the cover */
+.ticket{
+  margin-top:clamp(2.2rem,5vw,3.4rem);
+  display:grid;gap:0;background:var(--paper);color:var(--ink);border-radius:5px;
+  grid-template-columns:repeat(auto-fit,minmax(min(100%,10.5rem),1fr));
+  overflow:hidden;box-shadow:0 .7rem 1.8rem -.5rem rgba(0,0,0,.45);
+}
+.ticket div{
+  padding:.95rem 1.15rem;border-right:2px dashed rgba(18,61,42,.28);
+  display:flex;flex-direction:column;gap:.18rem;
+}
+.ticket div:last-child{border-right:0}
+.ticket dt{font-size:.63rem;font-weight:700;text-transform:uppercase;
+  letter-spacing:.17em;color:#6b7f70}
+.ticket dd{margin:0;font-family:"Slab",serif;font-size:var(--step-1);
+  line-height:1.05;font-variant-numeric:tabular-nums}
+
+/* ── generic grids ──────────────────────────────────────────────────── */
+.grid{display:grid;gap:clamp(.9rem,2.2vw,1.5rem);align-items:start}
+.g2{grid-template-columns:repeat(auto-fit,minmax(min(100%,20rem),1fr))}
+.g3,.g6{grid-template-columns:repeat(auto-fit,minmax(min(100%,20rem),1fr))}
+.g4{grid-template-columns:repeat(auto-fit,minmax(min(100%,15rem),1fr))}
+/* uniform snapshot crop inside grids, so a stray portrait shot
+   cannot stretch the whole row */
+.grid .snap img{aspect-ratio:4/3;object-fit:cover}
+.split{display:grid;gap:clamp(1.5rem,4vw,3rem);align-items:center}
+@media(min-width:52rem){.split{grid-template-columns:1fr 1fr}
+  .split.wide-l{grid-template-columns:1.25fr .75fr}
+  .split.wide-r{grid-template-columns:.8fr 1.2fr}}
+
+/* the star photo — Caroline's bunk */
+.starred{position:relative}
+.flag{
+  position:absolute;top:-.7rem;right:-.7rem;z-index:2;
+  background:var(--sun);color:var(--ink);
+  font-family:"Grot";font-weight:700;font-size:var(--step--1);
+  text-transform:uppercase;letter-spacing:.13em;
+  padding:.5rem .9rem;border-radius:999px;transform:rotate(5deg);
+  box-shadow:0 .35rem 1rem -.2rem rgba(0,0,0,.4);
+}
+
+/* ── fact rows ──────────────────────────────────────────────────────── */
+.facts{display:grid;gap:1.15rem;padding:0;margin:0;list-style:none}
+@media(min-width:44rem){.facts{grid-template-columns:1fr 1fr}}
+.fact{display:flex;gap:.85rem;align-items:flex-start}
+.fact .dot{
+  flex:none;width:1.65rem;height:1.65rem;border-radius:50%;
+  background:var(--sun);color:var(--ink);display:grid;place-items:center;
+  font-family:"Slab",serif;font-size:.82rem;margin-top:.12rem;
+}
+.fact h3{font-family:"Grot";font-weight:700;font-size:var(--step-0);line-height:1.3}
+.fact p{font-size:var(--step--1);line-height:1.55;color:var(--text-soft);margin-top:.15rem}
+
+/* ── map ────────────────────────────────────────────────────────────── */
+.mapbox{background:var(--card);padding:.7rem;border-radius:4px;
+  box-shadow:0 .8rem 2rem -.6rem var(--snap-shadow);overflow-x:auto}
+.mapbox img{min-width:34rem;border-radius:2px}
+.walk{display:grid;gap:.5rem;padding:0;margin:0;list-style:none}
+.walk li{display:flex;justify-content:space-between;gap:1rem;align-items:baseline;
+  padding:.6rem 0;border-bottom:2px dotted var(--rule)}
+.walk b{font-family:"Grot";font-weight:700}
+.walk span{font-family:"Slab",serif;color:var(--grape);white-space:nowrap;
+  font-variant-numeric:tabular-nums}
+.on-grape .walk span{color:var(--sun)}
+.on-grape .day-when{color:var(--grape-lt)}
+
+/* ── itinerary ──────────────────────────────────────────────────────── */
+.days{display:grid;gap:.9rem;padding:0;margin:0;list-style:none;counter-reset:d}
+.day{
+  display:grid;gap:.25rem 1.2rem;align-items:baseline;
+  background:var(--card);border-left:8px solid var(--grape);
+  padding:1.05rem 1.3rem;border-radius:4px;
+}
+@media(min-width:44rem){.day{grid-template-columns:11.5rem 1fr}}
+.day.is-bday{border-left-color:var(--grape);background:var(--sun);color:var(--ink)}
+.day.is-bday .day-when,.day.is-bday .day-note{color:#5c3a12}
+.day-when{font-family:"Slab",serif;font-size:var(--step-1);line-height:1.1;
+  font-variant-numeric:tabular-nums;color:var(--grape)}
+.day-what{font-family:"Grot";font-weight:700;font-size:var(--step-0)}
+.day-note{font-size:var(--step--1);color:var(--text-soft);grid-column:1/-1}
+@media(min-width:44rem){.day-note{grid-column:2}}
+
+/* ── countdown ──────────────────────────────────────────────────────── */
+.count{display:flex;flex-wrap:wrap;gap:.6rem}
+.count div{
+  background:var(--grape);color:var(--paper);border:2px solid rgba(255,196,43,.5);
+  border-radius:4px;padding:.7rem 1rem;text-align:center;min-width:5.2rem;
+}
+.count b{display:block;font-family:"Slab",serif;font-size:var(--step-2);line-height:1;
+  color:var(--sun);font-variant-numeric:tabular-nums}
+.count span{font-size:.6rem;font-weight:700;text-transform:uppercase;letter-spacing:.16em}
+
+/* ── checklist ──────────────────────────────────────────────────────── */
+.checks{display:grid;gap:.6rem;padding:0;margin:0;list-style:none}
+@media(min-width:46rem){.checks{grid-template-columns:1fr 1fr}}
+.check{
+  display:flex;gap:.85rem;align-items:flex-start;cursor:pointer;
+  background:var(--card);border:2px solid var(--rule);border-radius:4px;
+  padding:.85rem 1rem;transition:border-color .18s,background .18s;
+}
+.check:hover{border-color:var(--grape)}
+.check:has(input:checked){background:var(--sun);border-color:var(--grape)}
+.check:has(input:checked) .check-t{text-decoration:line-through;
+  text-decoration-thickness:2px;color:#5c3a12}
+.check input{
+  appearance:none;flex:none;width:1.4rem;height:1.4rem;margin:.1rem 0 0;
+  border:2.5px solid var(--grape);border-radius:4px;background:#fffdf7;
+  display:grid;place-items:center;cursor:pointer;
+}
+.check input::after{
+  content:"";width:.72rem;height:.42rem;border:0 solid var(--grape);
+  border-width:0 0 3px 3px;transform:rotate(-45deg) scale(0);
+  transition:transform .16s ease-out;margin-top:-.16rem;
+}
+.check input:checked::after{transform:rotate(-45deg) scale(1)}
+.check-t{font-weight:700;line-height:1.4}
+
+/* ── sign-off ───────────────────────────────────────────────────────── */
+.signoff{
+  background:var(--grape);color:var(--paper);text-align:center;
+  padding-block:clamp(3rem,7vw,5.5rem);
+}
+.signoff h2{font-size:var(--step-4);color:var(--paper)}
+.signoff p{margin-inline:auto;color:#e6d8fb}
+.signoff .love{font-family:"Slab",serif;font-size:var(--step-2);color:var(--sun);margin-top:.4rem}
+
+.fine{font-size:.72rem;line-height:1.6;color:var(--text-soft);max-width:70ch}
+
+/* ── entrance ───────────────────────────────────────────────────────── */
+.rise{opacity:0;transform:translateY(18px);transition:opacity .6s ease,transform .6s ease}
+.rise.in{opacity:1;transform:none}
+@media(prefers-reduced-motion:reduce){
+  .rise{opacity:1;transform:none;transition:none}
+  .check input::after{transition:none}
+}
+
+/* ── print: this is meant to be handed to an 8-year-old ─────────────── */
+@media print{
+  @page{size:letter portrait;margin:10mm}
+  :root{--ground:#fff;--card:#fff;--text:#14241c;--text-soft:#41564a;--pad:5mm}
+  body{font-size:9.5pt}
+  .no-print,.fold{display:none !important}
+  .rise{opacity:1 !important;transform:none !important}
+
+  /* the cover is page one, on its own, filling the sheet */
+  .cover{break-after:page;padding:0 0 4mm;min-height:250mm;
+    display:flex;flex-direction:column;justify-content:center}
+  .cover>.wrap{width:100%}
+  .cover-grid{grid-template-columns:1.05fr .95fr !important}
+  .cover-top{padding-bottom:4mm;margin-bottom:6mm}
+  .hb{font-size:15pt}
+  .name{font-size:46pt}
+  .turns{font-size:19pt}
+  .turns .eight{font-size:58pt}
+  .cover-sub{font-size:10.5pt;margin-top:4mm}
+  .badge{width:27mm;box-shadow:none;left:-6mm;top:-6mm}
+  .badge-core b{font-size:6pt}
+  .badge-core i{font-size:3.4pt}
+  .dest{margin-top:5mm;gap:2mm}
+  .dest img{width:40mm;filter:none}
+  .ticket{margin-top:7mm;box-shadow:none;border:1px solid #b9ad90}
+  .ticket dd{font-size:12pt}
+
+  /* one printed page per part — eight pages for turning eight */
+  .pg{break-before:page}
+  .panel,.signoff{padding-block:5mm}
+  .stack{gap:4mm}
+  .stack-s{gap:2.5mm}
+  .snap,.fact,.day,.pin,.check,.walk li,.mapbox,.ticket{break-inside:avoid}
+  h1,h2,h3,.eyebrow{break-after:avoid}
+  h2{font-size:20pt}
+  .lede{font-size:9pt;max-width:none}
+
+  /* paper wants a tidier grid than the screen does */
+  .g2{grid-template-columns:repeat(2,1fr)}
+  .g3{grid-template-columns:repeat(3,1fr)}
+  .g4{grid-template-columns:repeat(4,1fr)}
+  .g6{grid-template-columns:repeat(6,1fr)}
+  .grid{gap:3mm}
+  .split,.split.wide-l,.split.wide-r{grid-template-columns:1fr 1fr !important;gap:6mm}
+  .facts{grid-template-columns:1fr 1fr;gap:4mm}
+  .snap{box-shadow:none;border:1px solid #cfc7b2;padding:1.5mm 1.5mm 0}
+  .tilt-l,.tilt-r,.hero-wrap .snap{transform:none}
+  .snap figcaption{padding:2pt 2pt 3pt;font-size:6pt;letter-spacing:.08em}
+
+  /* photo heights are what actually decide the page count */
+  figure.snap>img{max-height:32mm;object-fit:cover}
+  /* grid photos are sized by their column count, so the 4:3 crop stays true
+     — capping their height here would letterbox them instead */
+  .grid figure.snap>img{max-height:none}
+  .g2 figure.snap>img{aspect-ratio:5/2}
+  .hero-wrap figure.snap>img{max-height:62mm}
+  .fact h3{font-size:9pt}
+  .fact p{font-size:8pt;line-height:1.4}
+  .fact .dot{width:4.5mm;height:4.5mm;font-size:6.5pt}
+  .facts{gap:3mm}
+  .snap.plan>img{max-height:34mm;object-fit:contain}
+  .mapbox{padding:2mm}
+  .mapbox img{min-width:0;max-height:78mm;object-fit:contain}
+  /* the whole-park map is unreadable at print scale — the zoomed one carries
+     the page, and the full map stays on screen where it can be enlarged */
+  .map-wide{display:none}
+  .snap.feature>img{max-height:74mm}
+  .walk li{padding:.8mm 0}
+  .flag{top:2mm;right:2mm;padding:1.5mm 3mm;font-size:7pt}
+  .pin{padding:1.5mm 3mm}
+  .pin b{font-size:11pt}
+  .pin span{font-size:5.5pt}
+  .day{padding:2.5mm 4mm;border-left-width:4px}
+  .day-when{font-size:11pt}
+  .check{padding:2mm 3mm}
+  .check input{width:4mm;height:4mm}
+  .walk li{padding:1.2mm 0}
+  .signoff h2{font-size:24pt}
+  .signoff{padding-block:8mm}
+
+  *{-webkit-print-color-adjust:exact !important;print-color-adjust:exact !important}
+}
+</style>
+</head>
+<body>
+
+<!-- ═══════════════════════ COVER ═══════════════════════ -->
+<header class="cover">
+  <div class="wrap">
+    <div class="cover-top">
+      <span>Souvenir Edition &middot; No. 8</span>
+      <span>Kerrville, Texas</span>
+    </div>
+
+    <div class="cover-grid">
+      <div>
+        <div class="hb">Happy Birthday,</div>
+        <h1 class="name">Caroline</h1>
+        <div class="turns"><span class="eight">8</span><span>years old</span></div>
+        <p class="cover-sub">You asked for an RV trip. So we got you an RV,
+          and a whole park full of water slides to park it next to.</p>
+
+        <div class="dest">
+          <span class="dest-label">Where we are taking it</span>
+          <img src="assets/js_logo.png" alt="Yogi Bear's Jellystone Park Camp-Resort, Guadalupe River, Texas.">
+        </div>
+      </div>
+
+      <div class="hero-wrap">
+        <figure class="snap" style="margin:0">
+          <img src="assets/rv_hero.jpg" alt="A black Super C motorhome parked under shade trees with its awning out and a picnic table alongside.">
+          <figcaption>Your ride for the weekend</figcaption>
+        </figure>
+        <div class="badge" aria-hidden="true">
+          <svg viewBox="0 0 100 100">
+            <path id="arcTop" fill="none" d="M 50,50 m -37,0 a 37,37 0 1,1 74,0"></path>
+            <path id="arcBot" fill="none" d="M 50,50 m -31,0 a 31,31 0 1,0 62,0"></path>
+            <text><textPath href="#arcTop" startOffset="50%" text-anchor="middle">Birthday Expedition</textPath></text>
+            <text><textPath href="#arcBot" startOffset="50%" text-anchor="middle">August 2026</textPath></text>
+          </svg>
+          <span class="badge-core"><b>Texas</b><i>Hill Country</i></span>
+        </div>
+      </div>
+    </div>
+
+    <dl class="ticket">
+      <div><dt>Birthday</dt><dd>Wed Aug 19</dd></div>
+      <div><dt>Roll out</dt><dd>Fri Aug 21</dd></div>
+      <div><dt>Home again</dt><dd>Sun Aug 23</dd></div>
+      <div><dt>Nights</dt><dd>2</dd></div>
+      <div><dt>Campsite</dt><dd>Red Carpet</dd></div>
+    </dl>
+  </div>
+</header>
+
+<!-- ═══════════════════════ MEET THE RV ═══════════════════════ -->
+<div class="fold"></div>
+<section class="panel on-grape pg">
+  <div class="wrap stack rise">
+    <div class="stack-s">
+      <p class="eyebrow">Part One &middot; Your ride</p>
+      <h2 style="font-size:var(--step-4)">This is the RV.</h2>
+      <p class="lede">A 2021 Nexus Wraith 34W &mdash; a &ldquo;Super C,&rdquo; which is a motorhome
+        built on a real diesel truck. It is thirty-four feet long. That is longer
+        than two minivans parked nose to tail.</p>
+    </div>
+
+    <ul class="pins">
+      <li class="pin"><b>34 ft</b><span>Long</span></li>
+      <li class="pin"><b>5</b><span>Beds aboard</span></li>
+      <li class="pin"><b>3</b><span>Slide-outs</span></li>
+      <li class="pin"><b>6.7L</b><span>Cummins diesel</span></li>
+      <li class="pin"><b>~375 mi</b><span>Lubbock &rarr; Kerrville</span></li>
+      <li class="pin"><b>~6 hr</b><span>On the road</span></li>
+    </ul>
+
+    <div class="split wide-l">
+      <figure class="snap tilt-l feature" style="margin:0">
+        <img loading="lazy" decoding="async" src="assets/rv_living.jpg" alt="Inside the RV looking forward: two leather recliners, a dinette table, wood floors and the cab windows beyond.">
+        <figcaption>This whole room comes with you</figcaption>
+      </figure>
+      <ul class="facts" style="grid-template-columns:1fr">
+        <li class="fact"><span class="dot">1</span><div>
+          <h3>It has three rooms that grow</h3>
+          <p>Three walls slide outward once we park, so it is skinny on the
+            highway and wide at the campsite.</p></div></li>
+        <li class="fact"><span class="dot">2</span><div>
+          <h3>Everything comes with us</h3>
+          <p>Kitchen, fridge, shower, toilet, two TVs and every bed &mdash; all of it
+            rolls down the highway at seventy miles an hour.</p></div></li>
+        <li class="fact"><span class="dot">3</span><div>
+          <h3>It plugs in</h3>
+          <p>At site 112 we hook up power, water and sewer, and it works
+            exactly like a tiny house with a steering wheel.</p></div></li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════ INSIDE ═══════════════════════ -->
+<div class="fold"></div>
+<section class="panel on-grape pg">
+  <div class="wrap stack rise">
+    <div class="stack-s">
+      <p class="eyebrow">Part Two &middot; The tour</p>
+      <h2 style="font-size:var(--step-3)">Inside the RV</h2>
+      <p class="lede">Walk from the back to the front and here is what you get.</p>
+    </div>
+
+    <div class="split wide-r">
+      <ul class="facts" style="grid-template-columns:1fr">
+        <li class="fact"><span class="dot">&#9733;</span><div>
+          <h3 style="color:var(--sun)">The bunk over the cab is yours</h3>
+          <p>It is a whole bed tucked up above the driver, with its own window.
+            You climb up at night and sleep looking out at the trees while
+            everyone else is down below.</p></div></li>
+        <li class="fact"><span class="dot">&#9679;</span><div>
+          <h3>There is room up there for Collins too</h3>
+          <p>It is a wide bed, so you can share it with your sister if you want
+            the company. Mom and Dad are in the bedroom at the very back behind
+            a door, and the dinette folds flat into one more bed in the middle.</p></div></li>
+        <li class="fact"><span class="dot">&#9679;</span><div>
+          <h3>You can see out the windshield</h3>
+          <p>From up in the bunk you are looking out over the road ahead &mdash;
+            the best seat in the whole vehicle, and it has a curtain.</p></div></li>
+      </ul>
+      <div class="starred">
+        <span class="flag">Yours</span>
+        <figure class="snap" style="margin:0">
+          <img loading="lazy" decoding="async" src="assets/rv_bunk.jpg" alt="The bunk bed over the cab of the motorhome, a wide flat mattress with a window at the head.">
+          <figcaption>The bunk over the cab &mdash; room for two</figcaption>
+        </figure>
+      </div>
+    </div>
+
+    <div class="grid g4">
+      <figure class="snap tilt-l" style="margin:0">
+        <img loading="lazy" decoding="async" src="assets/rv_cockpit.jpg" alt="The cockpit: a big truck steering wheel, two tan captain's chairs and a dashboard screen.">
+        <figcaption>Where Dad drives</figcaption></figure>
+      <figure class="snap" style="margin:0">
+        <img loading="lazy" decoding="async" src="assets/rv_recliners.jpg" alt="Two brown leather recliners with cup holders in the console between them.">
+        <figcaption>Recliners that recline</figcaption></figure>
+      <figure class="snap tilt-r" style="margin:0">
+        <img loading="lazy" decoding="async" src="assets/rv_kitchen.jpg" alt="The kitchen: a sink, three-burner stove, tile backsplash and a microwave above.">
+        <figcaption>Real kitchen</figcaption></figure>
+      <figure class="snap tilt-r" style="margin:0">
+        <img loading="lazy" decoding="async" src="assets/rv_bath.jpg" alt="The bathroom with a sink, a toilet and a stand-up shower.">
+        <figcaption>Real shower</figcaption></figure>
+      <figure class="snap" style="margin:0">
+        <img loading="lazy" decoding="async" src="assets/rv_dinette.jpg" alt="The dinette: a table between two bench seats that converts into a bed.">
+        <figcaption>Dinette &rarr; extra bed</figcaption></figure>
+      <figure class="snap tilt-l" style="margin:0">
+        <img loading="lazy" decoding="async" src="assets/rv_bed.jpg" alt="The rear bedroom with a queen bed and cabinets on both sides.">
+        <figcaption>Mom &amp; Dad, in the back</figcaption></figure>
+      <figure class="snap" style="margin:0">
+        <img loading="lazy" decoding="async" src="assets/rv_tv.jpg" alt="A flat-screen TV mounted above cabinets and drawers in the bedroom.">
+        <figcaption>Yes, there is a TV</figcaption></figure>
+      <figure class="snap tilt-r" style="margin:0">
+        <img loading="lazy" decoding="async" src="assets/rv_fridge.jpg" alt="The open refrigerator inside the motorhome, empty and ready to load.">
+        <figcaption>Fridge &mdash; you help fill it</figcaption></figure>
+    </div>
+
+    <figure class="snap plan" style="margin:0;max-width:46rem;align-self:center;background:#fff">
+      <img loading="lazy" decoding="async" src="assets/rv_plan.png" alt="Floorplan of the Wraith 34W: queen bed at the rear, then wardrobes, bathroom with shower, kitchen, sofa and dinette, and a bunk over the cab at the front.">
+      <figcaption>The whole floorplan &mdash; your bunk is the one marked BUNK, far right</figcaption>
+    </figure>
+  </div>
+</section>
+
+<!-- ═══════════════════════ JELLYSTONE ═══════════════════════ -->
+<div class="fold"></div>
+<section class="panel pg">
+  <div class="wrap stack rise">
+    <div class="stack-s">
+      <p class="eyebrow">Part Three &middot; The destination</p>
+      <h2 style="font-size:var(--step-4)">Yogi Bear&rsquo;s Jellystone Park</h2>
+      <p class="lede">On the Guadalupe River, just outside Kerrville in the Texas Hill
+        Country. It is a campground with a water park in the middle of it.</p>
+    </div>
+
+    <figure class="snap" style="margin:0">
+      <img loading="lazy" decoding="async" src="assets/js_hero.jpg" alt="The Jellystone water park: yellow, red and blue slides curling down beside a splash playground and pool under a blue sky.">
+      <figcaption>This is where we park it</figcaption>
+    </figure>
+
+    <ul class="pins">
+      <li class="pin"><b>4</b><span>Pools</span></li>
+      <li class="pin"><b>18</b><span>Holes of mini golf</span></li>
+      <li class="pin"><b>2</b><span>Jumping pillows</span></li>
+      <li class="pin"><b>2</b><span>Nights</span></li>
+    </ul>
+  </div>
+</section>
+
+<!-- ═══════════════════════ WATER PARK ═══════════════════════ -->
+<div class="fold"></div>
+<section class="panel on-pool">
+  <div class="wrap stack rise">
+    <div class="stack-s">
+      <p class="eyebrow">The main event</p>
+      <h2 style="font-size:var(--step-4)">The water slides</h2>
+      <p class="lede">There are the tall twisty ones, the straight racing ones you go
+        down head-first on a mat, and a giant bucket up on a tower that fills all the
+        way up and then dumps on everybody underneath.</p>
+    </div>
+
+    <div class="grid g2">
+      <figure class="snap tilt-l" style="margin:0">
+        <img loading="lazy" decoding="async" src="assets/js_slidetop.jpg" alt="The tops of several water slides in pink, orange, green and yellow, coiled together.">
+        <figcaption>Pick a colour</figcaption></figure>
+      <figure class="snap tilt-r" style="margin:0">
+        <img loading="lazy" decoding="async" src="assets/js_racer.jpg" alt="Looking down the racing slides from the top of the tower.">
+        <figcaption>The view from the top</figcaption></figure>
+    </div>
+
+    <div class="grid g6">
+      <figure class="snap" style="margin:0">
+        <img loading="lazy" decoding="async" src="assets/js_mats.jpg" alt="Kids climbing the stairs with mats beside the racing slides.">
+        <figcaption>Mat racers</figcaption></figure>
+      <figure class="snap tilt-r" style="margin:0">
+        <img loading="lazy" decoding="async" src="assets/js_tower.jpg" alt="The splash tower emptying a huge bucket of water over the playground below.">
+        <figcaption>The dumping bucket</figcaption></figure>
+      <figure class="snap tilt-l" style="margin:0">
+        <img loading="lazy" decoding="async" src="assets/js_cannon.jpg" alt="A child aiming a water cannon in the splash playground.">
+        <figcaption>Water cannons</figcaption></figure>
+      <figure class="snap tilt-l" style="margin:0">
+        <img loading="lazy" decoding="async" src="assets/js_splash.jpg" alt="The whole splash playground with slides, sprayers and the tower.">
+        <figcaption>Splash playground</figcaption></figure>
+      <figure class="snap" style="margin:0">
+        <img loading="lazy" decoding="async" src="assets/js_pool.jpg" alt="A long rectangular swimming pool lined with blue loungers and shade umbrellas.">
+        <figcaption>The big pool</figcaption></figure>
+      <figure class="snap tilt-r" style="margin:0">
+        <img loading="lazy" decoding="async" src="assets/js_racer2.jpg" alt="The bottom of the pink and orange racing slides.">
+        <figcaption>The finish line</figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════ EVERYTHING ELSE ═══════════════════════ -->
+<div class="fold"></div>
+<section class="panel pg">
+  <div class="wrap stack rise">
+    <div class="stack-s">
+      <p class="eyebrow">And when you are dry</p>
+      <h2 style="font-size:var(--step-3)">Everything else there is to do</h2>
+    </div>
+
+    <div class="grid g3">
+      <figure class="snap tilt-r" style="margin:0">
+        <img loading="lazy" decoding="async" src="assets/js_yogi.jpg" alt="Yogi Bear in his hat and tie standing on the grass at the campground.">
+        <figcaption>Yogi Bear lives here</figcaption></figure>
+      <figure class="snap" style="margin:0">
+        <img loading="lazy" decoding="async" src="assets/js_pillow.jpg" alt="Three children bouncing on a big inflatable jumping pillow under a shade canopy.">
+        <figcaption>Jumping pillow</figcaption></figure>
+      <figure class="snap tilt-l" style="margin:0">
+        <img loading="lazy" decoding="async" src="assets/js_laser.jpg" alt="Four kids in sunglasses sitting on hay bales in front of the Laser Tag Headquarters sign.">
+        <figcaption>Laser tag</figcaption></figure>
+      <figure class="snap tilt-l" style="margin:0">
+        <img loading="lazy" decoding="async" src="assets/js_golf.jpg" alt="A child putting on the mini golf course while a grown-up helps line up the shot.">
+        <figcaption>Mini golf, 18 holes</figcaption></figure>
+      <figure class="snap" style="margin:0">
+        <img loading="lazy" decoding="async" src="assets/js_hay.jpg" alt="A tractor pulling a wagon full of people on a hayride through the campground at sunset.">
+        <figcaption>Hayride</figcaption></figure>
+      <figure class="snap tilt-r" style="margin:0">
+        <img loading="lazy" decoding="async" src="assets/js_gokart.jpg" alt="A child driving a pedal go-kart along a campground road.">
+        <figcaption>Pedal karts</figcaption></figure>
+      <figure class="snap" style="margin:0">
+        <img loading="lazy" decoding="async" src="assets/js_arcade.jpg" alt="A row of arcade and claw machines in the Sports Shack arcade.">
+        <figcaption>Arcade Alley</figcaption></figure>
+      <figure class="snap tilt-r" style="margin:0">
+        <img loading="lazy" decoding="async" src="assets/js_river.jpg" alt="A dad and daughter fishing in the shallow rocky Guadalupe River.">
+        <figcaption>The Guadalupe River</figcaption></figure>
+      <figure class="snap tilt-l" style="margin:0">
+        <img loading="lazy" decoding="async" src="assets/js_yogigirl.jpg" alt="Yogi Bear high-fiving a girl in a swimsuit at the camp store counter.">
+        <figcaption>He does high-fives</figcaption></figure>
+    </div>
+
+    <ul class="facts">
+      <li class="fact"><span class="dot">&#9679;</span><div><h3>Gem mining</h3>
+        <p>You get a bag of rough dirt and wash it in a sluice until the gemstones
+          turn up. You keep what you find.</p></div></li>
+      <li class="fact"><span class="dot">&#9679;</span><div><h3>Hidden bear signs</h3>
+        <p>Little numbered signs are nailed up around the park &mdash; each one says
+          &ldquo;You found me!&rdquo; Spot them all.</p></div></li>
+      <li class="fact"><span class="dot">&#9679;</span><div><h3>Gaga ball &amp; basketball</h3>
+        <p>Two gaga ball pits, a basketball court, tetherball, volleyball and a
+          ninja playground.</p></div></li>
+      <li class="fact"><span class="dot">&#9679;</span><div><h3>Cartoon Cafe</h3>
+        <p>Right across from our site. There is also a pizza place by the rec hall
+          called River Rock.</p></div></li>
+    </ul>
+  </div>
+</section>
+
+<!-- ═══════════════════════ SITE 112 ═══════════════════════ -->
+<div class="fold"></div>
+<section class="panel on-grape pg">
+  <div class="wrap stack rise">
+    <div class="stack-s">
+      <p class="eyebrow">Part Four &middot; Home base</p>
+      <h2 style="font-size:var(--step-4)">Site 112</h2>
+      <p class="lede">On Yakky Doodle Drive, on the corner, with shade trees over the
+        top. Look how close the red dot is to the water.</p>
+    </div>
+
+    <div class="mapbox">
+      <img loading="lazy" decoding="async" src="assets/map_zoom.png" alt="Close-up of the Jellystone park map with site 112 circled in red and labelled Our Spot, sitting on the corner of Yakky Doodle Drive next to the Water Playground, Sports Pool and Water Slides.">
+    </div>
+
+    <div class="split">
+      <div class="stack-s">
+        <h3 style="font-size:var(--step-2);color:var(--sun)">How far is everything?</h3>
+        <ul class="walk">
+          <li><b>Water Playground</b><span>1 min walk</span></li>
+          <li><b>Water Slides</b><span>2 min walk</span></li>
+          <li><b>Sports Pool</b><span>2 min walk</span></li>
+          <li><b>Ninja Playground</b><span>1 min walk</span></li>
+          <li><b>Cartoon Cafe</b><span>2 min walk</span></li>
+          <li><b>Mini golf &amp; gem mining</b><span>4 min walk</span></li>
+          <li><b>The Guadalupe River</b><span>8 min walk</span></li>
+        </ul>
+      </div>
+      <div class="stack-s">
+        <h3 style="font-size:var(--step-2);color:var(--sun)">What is at our site</h3>
+        <ul class="walk">
+          <li><b>Shade trees</b><span>overhead</span></li>
+          <li><b>Fire ring</b><span>marshmallows</span></li>
+          <li><b>Charcoal grill</b><span>&amp; picnic table</span></li>
+          <li><b>Concrete pad</b><span>for the RV</span></li>
+          <li><b>Power, water, sewer</b><span>hooked up</span></li>
+          <li><b>Cable TV</b><span>plugged in</span></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="mapbox map-wide">
+      <img loading="lazy" decoding="async" src="assets/map_full.png" alt="The full Jellystone Park Guadalupe River camp-resort map with site 112 marked in red.">
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════ THE PLAN ═══════════════════════ -->
+<div class="fold"></div>
+<section class="panel pg">
+  <div class="wrap stack rise">
+    <div class="stack-s">
+      <p class="eyebrow">Part Five &middot; The plan</p>
+      <h2 style="font-size:var(--step-3)">How it all happens</h2>
+    </div>
+
+    <ol class="days">
+      <li class="day is-bday">
+        <span class="day-when">Wed &middot; Aug 19</span>
+        <span class="day-what">You turn 8.</span>
+        <span class="day-note">The actual birthday. The trip is the present.</span>
+      </li>
+      <li class="day">
+        <span class="day-when">Fri &middot; Aug 21</span>
+        <span class="day-what">Load up the RV and drive south.</span>
+        <span class="day-note">About six hours to Kerrville. Check-in at the ranger station
+          is 3:00 PM, then we back into site 112 and put the awning out.</span>
+      </li>
+      <li class="day">
+        <span class="day-when">Sat &middot; Aug 22</span>
+        <span class="day-what">Water park, all day.</span>
+        <span class="day-note">Slides open in the morning. Somewhere in here: mini golf,
+          gem mining, laser tag, the jumping pillow, the river, and a fire at the
+          site after dark.</span>
+      </li>
+      <li class="day">
+        <span class="day-when">Sun &middot; Aug 23</span>
+        <span class="day-what">One more morning, then home.</span>
+        <span class="day-note">Check-out is 1:00 PM, so there is time for one more
+          run down the slides first. Then six hours north, and you sleep in your
+          own bed &mdash; which will feel very strange after two nights up in the bunk.</span>
+      </li>
+      <li class="day">
+        <span class="day-when">Mon &middot; Aug 24</span>
+        <span class="day-what">The RV goes back.</span>
+        <span class="day-note">Dad hands the keys over in the morning. Everything
+          you brought home from the trip stays.</span>
+      </li>
+    </ol>
+
+    <div class="stack-s no-print" style="margin-top:.6rem">
+      <p class="eyebrow">Time until we pull in</p>
+      <div class="count" id="count" role="timer" aria-live="off">
+        <div><b data-u="d">--</b><span>Days</span></div>
+        <div><b data-u="h">--</b><span>Hours</span></div>
+        <div><b data-u="m">--</b><span>Minutes</span></div>
+        <div><b data-u="s">--</b><span>Seconds</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════ CHECKLIST ═══════════════════════ -->
+<div class="fold"></div>
+<section class="panel pg">
+  <div class="wrap stack rise">
+    <div class="stack-s">
+      <p class="eyebrow">Part Six &middot; Your list</p>
+      <h2 style="font-size:var(--step-3)">Things to do before we leave Jellystone</h2>
+      <p class="lede">Tick them off as you go. It saves your place, so you can
+        come back to it on the drive home.</p>
+    </div>
+
+    <ul class="checks" id="checks">
+      <li><label class="check"><input type="checkbox" value="slides"><span class="check-t">Ride every single water slide</span></label></li>
+      <li><label class="check"><input type="checkbox" value="bucket"><span class="check-t">Stand under the bucket when it dumps</span></label></li>
+      <li><label class="check"><input type="checkbox" value="yogi"><span class="check-t">Get a picture with Yogi Bear</span></label></li>
+      <li><label class="check"><input type="checkbox" value="bunk"><span class="check-t">Sleep in the bunk over the cab</span></label></li>
+      <li><label class="check"><input type="checkbox" value="smore"><span class="check-t">Roast a marshmallow on the fire ring</span></label></li>
+      <li><label class="check"><input type="checkbox" value="golf"><span class="check-t">Beat Dad at mini golf</span></label></li>
+      <li><label class="check"><input type="checkbox" value="gem"><span class="check-t">Find a gemstone at gem mining</span></label></li>
+      <li><label class="check"><input type="checkbox" value="pillow"><span class="check-t">Jump on the jumping pillow until you flop</span></label></li>
+      <li><label class="check"><input type="checkbox" value="river"><span class="check-t">Put your feet in the Guadalupe River</span></label></li>
+      <li><label class="check"><input type="checkbox" value="laser"><span class="check-t">Win a round of laser tag</span></label></li>
+      <li><label class="check"><input type="checkbox" value="sign"><span class="check-t">Find a hidden &ldquo;You found me!&rdquo; sign</span></label></li>
+      <li><label class="check"><input type="checkbox" value="mat"><span class="check-t">Go down the mat racers head-first</span></label></li>
+    </ul>
+  </div>
+</section>
+
+<!-- ═══════════════════════ SIGN-OFF ═══════════════════════ -->
+<section class="signoff">
+  <div class="wrap stack-s">
+    <h2>Happy 8th birthday, Caroline.</h2>
+    <p style="font-size:var(--step-1)">Go get in the water.</p>
+    <p class="love">Love, Mom &amp; Dad</p>
+  </div>
+</section>
+
+<section class="panel" style="padding-block:2rem">
+  <div class="wrap">
+    <p class="fine">Yogi Bear&rsquo;s Jellystone Park Camp-Resort, Guadalupe River &middot;
+      2605 Junction Highway, Kerrville, TX 78028 &middot; (830) 460-3262.
+      The motorhome is a 2021 Nexus RV Wraith 34W. Park photographs and the camp-resort map are
+      Jellystone Park&rsquo;s; Yogi Bear and related characters are Hanna-Barbera&rsquo;s.
+      Made at home for Caroline, August 2026.</p>
+  </div>
+</section>
+
+<script>
+(function () {
+  "use strict";
+
+  /* countdown to check-in: Fri 21 Aug 2026, 3:00 PM */
+  var target = new Date(2026, 7, 21, 15, 0, 0).getTime();
+  var box = document.getElementById("count");
+  if (box) {
+    var cells = {};
+    box.querySelectorAll("[data-u]").forEach(function (el) { cells[el.dataset.u] = el; });
+    var pad = function (n) { return String(n).padStart(2, "0"); };
+    var tick = function () {
+      var left = target - Date.now();
+      if (left <= 0) {
+        box.innerHTML = '<div style="min-width:14rem"><b>We&rsquo;re here!</b></div>';
+        clearInterval(timer);
+        return;
+      }
+      var s = Math.floor(left / 1000);
+      cells.d.textContent = Math.floor(s / 86400);
+      cells.h.textContent = pad(Math.floor(s / 3600) % 24);
+      cells.m.textContent = pad(Math.floor(s / 60) % 60);
+      cells.s.textContent = pad(s % 60);
+    };
+    tick();
+    var timer = setInterval(tick, 1000);
+  }
+
+  /* checklist, remembered between visits */
+  var KEY = "caroline-8-checklist";
+  var list = document.getElementById("checks");
+  if (list) {
+    var saved = {};
+    try { saved = JSON.parse(localStorage.getItem(KEY)) || {}; } catch (e) { saved = {}; }
+    var boxes = list.querySelectorAll("input[type=checkbox]");
+    boxes.forEach(function (cb) { cb.checked = !!saved[cb.value]; });
+    list.addEventListener("change", function () {
+      var state = {};
+      boxes.forEach(function (cb) { if (cb.checked) { state[cb.value] = 1; } });
+      try { localStorage.setItem(KEY, JSON.stringify(state)); } catch (e) { /* private mode */ }
+    });
+  }
+
+  /* panels rise as they arrive */
+  var risers = document.querySelectorAll(".rise");
+  if (!window.IntersectionObserver ||
+      window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+    risers.forEach(function (el) { el.classList.add("in"); });
+  } else {
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (entry) {
+        if (entry.isIntersecting) {
+          entry.target.classList.add("in");
+          io.unobserve(entry.target);
+        }
+      });
+    }, { rootMargin: "0px 0px -8% 0px" });
+    risers.forEach(function (el) { io.observe(el); });
+  }
+})();
+</script>
+
+</body>
+</html>
